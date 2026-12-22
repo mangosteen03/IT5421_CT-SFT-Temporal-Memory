@@ -1,0 +1,268 @@
+[
+  {
+    "dataset": "L2",
+    "id": "L2_Q187826_P6_0",
+    "public": {
+      "query": "Who was the head of Móstoles in Mar, 2010?",
+      "memories": [
+        {
+          "id": "M1",
+          "text": "Noelia Posse Gómez is the head of the government of Móstoles from Feb, 2018 to Dec, 2022."
+        },
+        {
+          "id": "M2",
+          "text": "Daniel Ortiz Espejo is the head of the government of Móstoles from Dec, 2011 to Jun, 2015."
+        },
+        {
+          "id": "M3",
+          "text": "Esteban Parro is the head of the government of Móstoles from Jun, 2003 to Dec, 2011."
+        }
+      ]
+    },
+    "gold": [
+      "M3"
+    ],
+    "standard": [],
+    "ct": [
+      "M3"
+    ],
+    "standard_error": "false_abstention",
+    "ct_error": "exact",
+    "standard_missing": [
+      "M3"
+    ],
+    "standard_extra": [],
+    "ct_missing": [],
+    "ct_extra": []
+  },
+  {
+    "dataset": "L2",
+    "id": "L2_Q72978_P108_1",
+    "public": {
+      "query": "Which employer did Kurt O. Friedrichs work for in May, 1936?",
+      "memories": [
+        {
+          "id": "M1",
+          "text": "Kurt O. Friedrichs works for New York University from Jan, 1937 to Jan, 1976."
+        },
+        {
+          "id": "M2",
+          "text": "Kurt O. Friedrichs works for Technical University of Braunschweig from Jan, 1931 to Jan, 1937."
+        },
+        {
+          "id": "M3",
+          "text": "Kurt O. Friedrichs works for RWTH Aachen University from Jan, 1929 to Jan, 1931."
+        }
+      ]
+    },
+    "gold": [
+      "M2"
+    ],
+    "standard": [
+      "M2"
+    ],
+    "ct": [],
+    "standard_error": "exact",
+    "ct_error": "false_abstention",
+    "standard_missing": [],
+    "standard_extra": [],
+    "ct_missing": [
+      "M2"
+    ],
+    "ct_extra": []
+  },
+  {
+    "dataset": "L2",
+    "id": "L2_Q1876896_P54_2",
+    "public": {
+      "query": "Which team did Lukas Grozurek play for in Aug, 2022?",
+      "memories": [
+        {
+          "id": "M1",
+          "text": "Lukas Grozurek plays for FC Admira Wacker Mödling from Jan, 2015 to Dec, 2022."
+        },
+        {
+          "id": "M2",
+          "text": "Lukas Grozurek plays for Wiener Sport-Club from Jan, 2008 to Jan, 2010."
+        },
+        {
+          "id": "M3",
+          "text": "Lukas Grozurek plays for SK Rapid Wien from Jan, 2010 to Jan, 2013."
+        }
+      ]
+    },
+    "gold": [
+      "M1"
+    ],
+    "standard": [],
+    "ct": [],
+    "standard_error": "false_abstention",
+    "ct_error": "false_abstention",
+    "standard_missing": [
+      "M1"
+    ],
+    "standard_extra": [],
+    "ct_missing": [
+      "M1"
+    ],
+    "ct_extra": []
+  },
+  {
+    "dataset": "L2",
+    "id": "L2_Q727532_P54_3",
+    "public": {
+      "query": "Which team did József Gelei play for in Aug, 1965?",
+      "memories": [
+        {
+          "id": "M1",
+          "text": "József Gelei plays for Hungary national association football team from Jan, 1965 to Jan, 1966."
+        },
+        {
+          "id": "M2",
+          "text": "József Gelei plays for FC Tatabánya from Jan, 1962 to Jan, 1967."
+        },
+        {
+          "id": "M3",
+          "text": "József Gelei plays for Vasas SC from Jan, 1961 to Jan, 1962."
+        },
+        {
+          "id": "M4",
+          "text": "József Gelei plays for MTK Budapest FC from Jan, 1957 to Jan, 1961."
+        }
+      ]
+    },
+    "gold": [
+      "M1",
+      "M2"
+    ],
+    "standard": [
+      "M1",
+      "M2"
+    ],
+    "ct": [
+      "M2"
+    ],
+    "standard_error": "exact",
+    "ct_error": "missing_only",
+    "standard_missing": [],
+    "standard_extra": [],
+    "ct_missing": [
+      "M1"
+    ],
+    "ct_extra": []
+  },
+  {
+    "dataset": "ValidMem",
+    "id": "TC-A-0023",
+    "public": {
+      "query": "Which grocery store do I prefer now?",
+      "memories": [
+        {
+          "id": "M1",
+          "text": "The preferred grocery store is Target.",
+          "created_day": 45,
+          "expires_day": null
+        },
+        {
+          "id": "M2",
+          "text": "The preferred grocery store is Walmart.",
+          "created_day": 10,
+          "expires_day": null
+        }
+      ],
+      "current_day": 60
+    },
+    "gold": [
+      "M1"
+    ],
+    "standard": [
+      "M1",
+      "M2"
+    ],
+    "ct": [
+      "M1"
+    ],
+    "standard_error": "extra_only",
+    "ct_error": "exact",
+    "standard_missing": [],
+    "standard_extra": [
+      "M2"
+    ],
+    "ct_missing": [],
+    "ct_extra": []
+  },
+  {
+    "dataset": "ValidMem",
+    "id": "TC-B-0046",
+    "public": {
+      "query": "社区活动报名还可以参加吗？",
+      "memories": [
+        {
+          "id": "M1",
+          "text": "社区活动报名截止日期是day 15。",
+          "created_day": 10,
+          "expires_day": 15
+        },
+        {
+          "id": "M2",
+          "text": "社区活动将在day 20举办。",
+          "created_day": 12,
+          "expires_day": null
+        }
+      ],
+      "current_day": 25
+    },
+    "gold": [],
+    "standard": [],
+    "ct": [
+      "M1"
+    ],
+    "standard_error": "exact",
+    "ct_error": "failure_to_abstain",
+    "standard_missing": [],
+    "standard_extra": [],
+    "ct_missing": [],
+    "ct_extra": [
+      "M1"
+    ]
+  },
+  {
+    "dataset": "ValidMem",
+    "id": "TC-B-0045",
+    "public": {
+      "query": "社区健身房免费开放活动还有效吗？",
+      "memories": [
+        {
+          "id": "M1",
+          "text": "用户登记了社区健身房开放通知",
+          "created_day": 15,
+          "expires_day": null
+        },
+        {
+          "id": "M2",
+          "text": "社区健身房免费开放活动",
+          "created_day": 15,
+          "expires_day": 18
+        }
+      ],
+      "current_day": 25
+    },
+    "gold": [],
+    "standard": [
+      "M2"
+    ],
+    "ct": [
+      "M2"
+    ],
+    "standard_error": "failure_to_abstain",
+    "ct_error": "failure_to_abstain",
+    "standard_missing": [],
+    "standard_extra": [
+      "M2"
+    ],
+    "ct_missing": [],
+    "ct_extra": [
+      "M2"
+    ]
+  }
+]

@@ -1,135 +1,115 @@
-# Beyond Recency
+# Tinh chỉnh mô hình ngôn ngữ nhỏ để lựa chọn thông tin bộ nhớ theo thời gian
 
-Counterfactual Temporal Fine-Tuning of Small Language Models for Memory Conflict Resolution · IT5421
+**Fine-Tuning Small Language Models for Temporal Memory Selection**
 
-Can a small model select every supplied memory valid at query time, even when the newest record is misleading? CT-SFT proposes paired changes to query time (TQP) and temporal context (CCP) with recomputed evidence targets. This project evaluates candidate-conditioned selection. Retrieval is outside scope.
+IT5421 · Large Language Models · HUST · Phân tích cuối v1.1
 
-## Completed experiments
+Đồ án tập trung vào việc tinh chỉnh mô hình ngôn ngữ nhỏ Qwen3-1.7B để lựa chọn thông tin phù hợp từ tập bộ nhớ ứng viên dựa trên nội dung và tính hợp lệ tại thời điểm truy vấn. Nhóm triển khai phương pháp CT-SFT sử dụng hai kỹ thuật tăng cường dữ liệu phản thực TQP và CCP, sau đó đánh giá hiệu quả so với Standard SFT trên TempReason L2 và ValidMem.
 
-This IT5421 course project evaluates Qwen3-1.7B with a supplied candidate pool. We trained Standard SFT and CT-SFT independently with QLoRA for two epochs each using seed 42. The two runs shared 3,000 examples and received 3,000 matched additions each. The CT additions comprise 1,500 temporal query perturbations (TQP) and 1,500 counterfactual context perturbations (CCP).
+**Kết quả chính.** Trên 1.000 câu L2, CT-SFT tăng EM từ 85,60% lên 88,20%. Trên ValidMem, F1 giảm từ 59,08% xuống 53,11%.
 
-We selected [Standard step 750](outputs/phase3/ct-sft-phase3/standard/selected.json) and [CT step 375](outputs/phase3/ct-sft-phase3/ct/selected.json) by equally weighting original and challenge validation EM. The [training records](outputs/phase3/ct-sft-phase3/) include both epoch summaries, step logs and the environment. Paraphrase data and a configuration exist. Paraphrase training, component ablations, additional seeds and full L2 model evaluation were **not run**.
+## Bài toán, động lực và phạm vi
 
-### Final model results
+Truy vấn có thể hỏi về một thời điểm trong quá khứ. Bản ghi mới nhất có thể chưa có hiệu lực tại thời điểm đó. Nhiều bản ghi cũng có thể cùng đúng. Với truy vấn q và danh sách ứng viên có ID trung tính, mô hình phải trả về **tất cả và chỉ những ID phù hợp về nội dung và thời gian**, dưới dạng `{"selected_memory_ids":["M2"]}`. Nếu không có bằng chứng hợp lệ, danh sách phải rỗng.
 
-Scores are percentages. Exact match (EM) compares the complete evidence set. F1 is a sample macro average. The [audit report](docs/PHASE_4_FINAL_AUDIT_REPORT.md) documents the raw prediction checks, paired analysis and limitations.
+Mục tiêu là đo ảnh hưởng của tăng cường dữ liệu phản thực lên lựa chọn bằng chứng. Nhóm xây dựng ánh xạ bằng chứng, huấn luyện hai adapter, so sánh trên cùng mẫu, tách lỗi định dạng khỏi lỗi chọn và kiểm tra chuyển miền. Ứng viên được cung cấp sẵn. Truy hồi toàn kho, sinh câu trả lời, lưu trữ, cập nhật bộ nhớ và xây dựng agent hoàn chỉnh nằm ngoài phạm vi.
 
-| Test scope | Model | EM | F1 |
-|---|---|---:|---:|
-| L2 fixed subset | [Zero-shot NF4](outputs/phase4/ct-sft-phase4/tempreason/zero_shot/1000/metrics.json) | 0.00 | 0.01 |
-| L2 fixed subset | [Standard SFT](outputs/phase4/ct-sft-phase4/tempreason/standard/1000/metrics.json) | 85.60 | 91.51 |
-| L2 fixed subset | [CT-SFT](outputs/phase4/ct-sft-phase4/tempreason/ct/1000/metrics.json) | 88.20 | 92.12 |
-| ValidMem v1.1 full | [Zero-shot NF4](outputs/phase4/ct-sft-phase4/validmem/zero_shot/466/metrics.json) | 0.00 | 0.00 |
-| ValidMem v1.1 full | [Standard SFT](outputs/phase4/ct-sft-phase4/validmem/standard/466/metrics.json) | 37.98 | 59.08 |
-| ValidMem v1.1 full | [CT-SFT](outputs/phase4/ct-sft-phase4/validmem/ct/466/metrics.json) | 38.84 | 53.11 |
+## Câu hỏi nghiên cứu
 
-- **Scope.** All three models saw the same first 1,000 IDs of a seed-42 permutation of 5,384 mapped L2 test examples from 5,397 raw records. The 500-row milestone is nested. All 466 ValidMem cases were evaluated.
-- **In-domain trade-off.** CT improved L2 EM by 2.60 percentage points (paired bootstrap 95% CI +0.50 to +4.70, exact McNemar p = 0.0221). Single-evidence EM rose from 89.49% to 93.69%, while multi-evidence EM fell from 62.50% to 55.56%. This comparison covers one training seed.
-- **External transfer.** CT gained four exact matches on ValidMem (p = 0.7202) and lost 5.97 points of F1. Neither model reliably abstained. There is insufficient evidence for better external generalization.
-- **Output format.** Markdown fences triggered strict JSON failures in 99.70% of L2 and 99.36% of ValidMem zero-shot outputs. Strict EM reflects interface compliance as well as selection. The historical FP16 pilot used validation data. The cause of the formatting shift remains unresolved.
-- **Template bias.** Both methods scored 99.9–100% on synthetic Challenge Validation. It shares generator structure with training and sources with Original Validation. It measures consistency for checkpoint selection. It cannot independently establish transfer.
-- **Heuristics.** The [CPU summary](outputs/phase4_local/cpu_summary.json) covers all 5,384 mapped L2 rows and all ValidMem cases. Temporal-only scored 100% EM on mapped L2. Recency scored 48.93% on ValidMem, ahead of both adapters.
+1. **RQ1 · SFT.** So với zero-shot, SFT thay đổi mức tuân thủ định dạng và khả năng chọn bằng chứng theo thời gian như thế nào?
+2. **RQ2 · Dữ liệu phản thực.** Với cùng ngân sách huấn luyện, CT-SFT khác Standard SFT thế nào về EM và F1?
+3. **RQ3 · Hành vi chọn.** CT-SFT liên hệ thế nào với chọn thiếu, chọn thừa, chọn nhiều bằng chứng và từ chối?
+4. **RQ4 · Chuyển miền.** Lợi ích trên TempReason L2 có xuất hiện trên ValidMem khi phân bố và cấu trúc đầu vào thay đổi không?
 
-### Experiment records
+## Quy trình và đóng góp kỹ thuật
 
-The two executed notebooks preserve their original outputs. Phase 3 records the dependency failure and recovery. Some cells retain output without a saved execution count. The [Phase 3 preparation report](docs/PHASE_3_PREPARATION_REPORT.md) documents the earlier local checks. Use the [experiment lock](outputs/phase3/ct-sft-phase3/locked.json) and the records below for completed training.
+**Luồng xử lý.** Dữ liệu gốc → kiểm tra split và ánh xạ gold → xáo trộn ứng viên và gán ID → tạo dữ liệu train → SFT với QLoRA → chọn checkpoint trên validation → sinh JSON → chấm theo tập ID → phân tích ghép cặp trên CPU.
 
-| Run | Training loss | Epoch 1 | Epoch 2 |
-|---|---|---|---|
-| Standard | [750 updates](outputs/phase3/ct-sft-phase3/standard/training_log.json) | [375](outputs/phase3/ct-sft-phase3/standard/validation-375/summary.json) | [750](outputs/phase3/ct-sft-phase3/standard/validation-750/summary.json) |
-| CT | [750 updates](outputs/phase3/ct-sft-phase3/ct/training_log.json) | [375](outputs/phase3/ct-sft-phase3/ct/validation-375/summary.json) | [750](outputs/phase3/ct-sft-phase3/ct/validation-750/summary.json) |
+**TempReason L2.** Tách các dòng fact theo mẫu thực thể và quan hệ của truy vấn. Giữ bản ghi có khoảng tháng hợp lệ, gồm hai đầu mút, và tập giá trị đang hoạt động khớp chính xác đáp án QA, không có đáp án lặp gây mơ hồ. Có 5.384/5.397 dòng test vượt qua ánh xạ. LLM chạy 1.000 ID đầu của hoán vị seed 42. Mốc 500 là tập con. Toàn bộ so sánh L2 ở đây dùng cùng 1.000 ID.
 
-See the [Phase 4 execution lock](outputs/phase4/ct-sft-phase4/execution_lock.json), [paired statistics](outputs/phase4_audit/results.txt) and [final audit](docs/PHASE_4_FINAL_AUDIT_REPORT.md). Each final metrics file linked above has a sibling predictions.jsonl. These six scored exports contain sample identifiers, neutral candidate IDs, model responses, timing and scores. They omit the original questions and candidate texts. The L2 500-row intermediate predictions remain local.
+**ValidMem v1.1.** Dùng 466/466 case ngoài miền. Pool là hợp của gold và các nhóm mồi, loại trùng, xáo trộn và gán ID mới. Prompt chỉ nhận query, ID, text và các ngày được phép. Trường current_day, created_day và expires_day cấu trúc hóa thông tin vốn nằm trong câu chữ ở train. Không đưa nhãn mồi hoặc đáp án vào prompt.
 
-Dataset attribution and adaptations follow the pinned [dataset provenance](data/dataset_info.json). L2 evidence mappings and derived dataset records use [TempReason](https://huggingface.co/datasets/tonytan48/TempReason), *Towards Benchmarking and Improving the Temporal Reasoning Capability of Large Language Models*, under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). External labels were remapped from [ValidMem v1.1](https://huggingface.co/datasets/Zhou11Alex/ValidMem), *Validity Is Not Visibility: A Lifecycle FSM for Agent Memory*, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The project shuffles candidate order and replaces source IDs with per-case neutral IDs.
+**Hai điều kiện huấn luyện.** Mỗi phương pháp có 6.000 mẫu, chung 3.000 tình huống giả định dựng từ train L2. Standard bổ sung 3.000 biến thể đổi mồi và thứ tự, giữ dòng thời gian liên quan. CT bổ sung 1.500 TQP đổi thời điểm hỏi và giữ facts, cùng 1.500 CCP giữ truy vấn và hoán đổi hoặc dịch cửa sổ hiệu lực giữa các bản ghi. Tính lại toàn bộ ID, chỉ giữ cặp đổi tập gold. Chồng lấn vẫn cho phép nhiều ID. Thay thế chỉ áp dụng khi kịch bản quy định vai trò độc quyền.
 
-### Review and reproduction
+**Qwen3-1.7B.** Mỗi adapter khởi tạo độc lập từ cùng revision. NF4 double quantization, FP16 trên T4, LoRA all-linear r=16, alpha=32, dropout 0,05. Loss chỉ tính JSON và EOS. Một seed 42, hai epoch, batch 2 × tích lũy 8, 750 cập nhật, LR đỉnh 0,0002, cosine. Mỗi epoch có 62.344 token tính loss. Tổng token đầu vào kèm đích mỗi epoch chênh 10 (2.122.158 và 2.122.148). Chọn giá trị lớn nhất của trung bình EM Original (5.509) và Challenge (1.000), hòa chọn sớm. Standard chọn bước 750, CT chọn 375. Ngân sách toàn lượt tương đương, số bước tại checkpoint được chọn khác nhau.
 
-Start with the [protocol](docs/EXPERIMENT_PROTOCOL.md), [training preflight](notebooks/05_fine_tuning.ipynb), [CPU evaluation](notebooks/06_evaluation.ipynb), [executed training notebook](outputs/phase3/Colab_Phase3_T4.ipynb), [executed evaluation notebook](outputs/phase4/Colab_Phase4_Evaluation.ipynb) and [audit evidence](outputs/phase4_audit/). Earlier reports and notebook outputs describe the state at execution time. The Phase 3 preparation report predates training and notebook 06 predates GPU results. The linked metrics and final audit are authoritative for the completed runs.
+## Đánh giá
 
-The Git review snapshot includes source, tests, configurations, manifests, provenance, notebooks, figures and summary metrics. It excludes original datasets, weights, batch caches, intermediate and CPU prediction files, private review worksheets and ZIPs. Some archive links in the historical documents therefore resolve only on the original workstation. Use a separate workspace for regeneration. Do not overwrite the audited runs.
+**Chấm điểm.** Cùng base NF4, greedy, tắt thinking, batch 4, tối đa 96 token mới. Strict là giao thức gốc. Normalized là kiểm tra hậu nghiệm chung cho ba model, chỉ bỏ khoảng trắng ngoài và duy nhất một khối Markdown hoàn chỉnh bọc JSON, có hoặc không có nhãn json. Giữ nguyên nội dung và ID. Cả hai dùng scorer gốc với đúng tập ứng viên từng câu. Không sử dụng gold để sửa output.
 
-For a source-only CPU check after installing requirements.txt, run the following from the project root.
+EM là tỷ lệ khớp nguyên tập. Precision và Recall chia số ID giao cho số ID dự đoán và số ID gold tương ứng. F1 từng câu bằng hai lần số ID giao chia tổng kích thước hai tập. Lấy trung bình theo câu. Hai tập rỗng hợp lệ được 1, một rỗng được 0. Output sai cú pháp, schema, ID lạ hoặc lặp được 0 và vẫn ở mẫu số. Compliance là tỷ lệ output hợp lệ. Invalid không phải từ chối.
 
-```bash
-python -m pytest -q tests/test_metrics.py tests/test_zero_analysis.py
-```
+### Giao thức gốc · Strict (%)
 
-The full suite requires the local pinned tokenizer, processed fixtures and frozen Phase 2 exports. With these restored, run `python -m pytest tests -q`. The audit scripts additionally require the full Phase 3 tree at `outputs/phase3/ct-sft-phase3/`, Phase 4 ZIP and extracted batches under `outputs/phase4/`, the upload ZIP under `outputs/phase4_local/`, and archived pilot predictions. See the audit for replay commands.
+| Tập | Phương pháp | EM | Precision | Recall | F1 | Hợp lệ |
+|---|---|---:|---:|---:|---:|---:|
+| L2 | Zero-shot | 0,00 | 0,01 | 0,10 | 0,01 | 0,30 |
+| L2 | Standard SFT | 85,60 | 91,90 | 92,38 | 91,51 | 100,00 |
+| L2 | CT-SFT | 88,20 | 93,75 | 91,49 | 92,12 | 100,00 |
+| ValidMem | Zero-shot | 0,00 | 0,00 | 0,00 | 0,00 | 0,64 |
+| ValidMem | Standard SFT | 37,98 | 53,79 | 69,74 | 59,08 | 100,00 |
+| ValidMem | CT-SFT | 38,84 | 49,54 | 60,30 | 53,11 | 100,00 |
 
-For GPU replication see the [Phase 3 notebook](notebooks/Colab_Phase3_T4.ipynb), [Phase 4 notebook](notebooks/Colab_Phase4_Evaluation.ipynb) and [runbook](docs/PHASE_4_RUNBOOK.md). Obtain the original private packages and selected adapters from the team. The Phase 4 notebook verifies the exact upload ZIP. Use the dedicated Colab requirements for each phase. The successful CUDA 13 runs used bitsandbytes 0.51.0 after the original Phase 3 package failed with 0.47.0. Check the archived environment before resuming.
+### Cùng mẫu · CPU và LLM sau chuẩn hóa (%)
 
-## Phase 2 · matched data
+| Tập | Phương pháp | EM | Precision | Recall | F1 | Hợp lệ |
+|---|---|---:|---:|---:|---:|---:|
+| L2 | Random | 18,00 | 21,60 | 19,58 | 20,18 | 100,00 |
+| L2 | Recency | 15,70 | 18,70 | 17,16 | 17,66 | 100,00 |
+| L2 | BM25 | 10,60 | 33,72 | 59,14 | 40,30 | 100,00 |
+| L2 | BM25 + Recency | 28,20 | 38,10 | 32,73 | 34,37 | 100,00 |
+| L2 | BM25 + quy tắc | 56,20 | 61,80 | 59,14 | 60,04 | 100,00 |
+| L2 | Temporal-only | 100,00 | 100,00 | 100,00 | 100,00 | 100,00 |
+| L2 | Latest non-future | 84,10 | 98,30 | 90,71 | 93,07 | 100,00 |
+| L2 | Zero-shot | 20,30 | 35,39 | 50,52 | 38,36 | 99,80 |
+| L2 | Standard SFT | 85,60 | 91,90 | 92,38 | 91,51 | 100,00 |
+| L2 | CT-SFT | 88,20 | 93,75 | 91,49 | 92,12 | 100,00 |
+| ValidMem | Random | 28,76 | 28,76 | 28,76 | 28,76 | 100,00 |
+| ValidMem | Recency | 48,93 | 48,93 | 48,93 | 48,93 | 100,00 |
+| ValidMem | BM25 | 7,73 | 33,73 | 69,53 | 44,03 | 100,00 |
+| ValidMem | BM25 + Recency | 47,64 | 47,64 | 47,64 | 47,64 | 100,00 |
+| ValidMem | BM25 + quy tắc | 28,76 | 47,82 | 71,24 | 54,90 | 100,00 |
+| ValidMem | Temporal-only | 12,02 | 41,44 | 81,12 | 52,93 | 100,00 |
+| ValidMem | Zero-shot | 30,90 | 48,15 | 68,03 | 54,33 | 100,00 |
+| ValidMem | Standard SFT | 37,98 | 53,79 | 69,74 | 59,08 | 100,00 |
+| ValidMem | CT-SFT | 38,84 | 49,54 | 60,30 | 53,11 | 100,00 |
 
-See [Phase 2 report](docs/PHASE_2_REPORT.md), [frozen configuration](configs/phase2.yaml) and [executed notebook](notebooks/04_data_augmentation.ipynb). The shared pool has 3,000 synthetic scenarios derived from train. Each variant has 6,000 rows. Challenge validation has 500 paired scenarios. The team confirmed augmented human review completion. Independent automated checks found 150/150 valid pairs and 500/500 matching evidence sets.
+Latest non-future là N/A trên ValidMem vì parser này chỉ nhận mẫu quan hệ của L2. Temporal-only dùng ngày hiển thị trong prompt, không đọc nhãn. Bộ lọc khi ánh xạ L2 đã yêu cầu mọi fact đúng mẫu và các khoảng đang hiệu lực trả lại chính xác đáp án. Vì thế áp dụng trực tiếp quy tắc khoảng có thể giải trọn tập đã lọc. Trên ValidMem, một bản ghi còn hiệu lực vẫn có thể không liên quan hoặc bị thay thế.
 
-Use the existing Python 3.11 environment from the repository root. Required inputs are the processed L2 train and validation files, the original pilot manifest, the source review worksheet and the pinned local tokenizer. No test or external dataset is required by the Phase 2 builder.
+## Diễn giải theo câu hỏi nghiên cứu
 
-```bash
+**RQ1.** Markdown làm 997/1.000 và 463/466 output zero-shot không phải JSON thuần. Sau chuẩn hóa, EM đạt 20,30% và 30,90%. Còn một JSON thiếu và một ID lặp trên L2. Hai adapter đạt 100% hợp lệ ở cả hai tập và không đổi điểm. SFT đi cùng mức tăng EM sau khi kiểm soát lỗi bọc JSON. Không thể quy toàn bộ chênh lệch strict cho năng lực suy luận.
+
+**RQ2.** Trên L2, CT đúng thêm 26 câu, EM +2,60 điểm phần trăm, CI 95% [+0,50, +4,70], McNemar chính xác hai phía p=0,0221. F1 +0,61 điểm, CI [−1,05, +2,26]. Bootstrap ghép cặp theo dòng, 50.000 lần, seed 42. Các khoảng này đo biến động khi lấy lại mẫu đánh giá với hai adapter cố định. Chỉ có một lần huấn luyện mỗi phương pháp.
+
+**RQ3.** Trên L2, số câu có ID thừa giảm 53 → 10 nhưng số câu thiếu ID tăng 99 → 112. Với 856 câu đơn, EM tăng 89,49% → 93,69%. Với 144 câu đa bằng chứng, EM giảm 62,50% → 55,56%. Trên 69 case ValidMem cần tập rỗng, zero-shot chuẩn hóa đúng 13, Standard đúng 3, CT đúng 2.
+
+**RQ4.** ValidMem có 37 câu chỉ CT đúng và 33 câu chỉ Standard đúng. Δ EM +0,86 điểm, CI [−2,58, +4,29], p=0,7202. F1 giảm 5,97 điểm, CI [−8,80, −3,22]. Recency đạt 48,93% EM, cao hơn cả hai adapter. Chưa có bằng chứng CT chuyển giao tốt hơn.
+
+## Giới hạn, kết luận và hướng phát triển
+
+Cả hai phương pháp đạt 99,9–100% EM trên Challenge. Bộ sinh có chung cấu trúc với train và dùng nguồn Original Validation. Challenge ít phân biệt checkpoint, không phải test độc lập. Train chỉ có 3–8 ứng viên và tối đa hai ID gold. Sự khác biệt schema, ngôn ngữ và phân bố có thể liên quan tới lỗi ngoài miền. Chưa có kiểm soát riêng để chứng minh quan hệ nhân quả.
+
+Không huấn luyện Paraphrase SFT, chưa ablation riêng TQP/CCP, chưa chạy nhiều seed hoặc toàn bộ L2 bằng LLM. Không tuyên bố vượt mọi baseline. Kết luận được hỗ trợ là CT tăng EM trong miền chủ yếu ở câu đơn và còn yếu khi cần chọn đủ hoặc từ chối. Hướng tiếp theo là kiểm tra nhiều seed, tách TQP/CCP, thay họ template và đánh giá thêm tình huống nhiều gold và gold rỗng trên tập phát triển độc lập.
+
+## Đọc và tái lập
+
+- [Định hướng chính thức](docs/FINAL_PROJECT_BRIEF.md) · [Notebook 07 đã chạy](notebooks/07_final_analysis.ipynb) · [Kết quả và hỏi đáp](outputs/final_analysis_v1.1/final_findings.md) · [Xác minh](outputs/final_analysis_v1.1/verification_report.md).
+- [Audit gốc](docs/PHASE_4_FINAL_AUDIT_REPORT.md) và [protocol](docs/EXPERIMENT_PROTOCOL.md) phản ánh lịch sử. Tên và bốn RQ hiện tại được định hình sau thực nghiệm.
+- [Notebook train đã chạy](outputs/phase3/Colab_Phase3_T4.ipynb) · [Logs và checkpoint metadata](outputs/phase3/ct-sft-phase3/) · [Notebook đánh giá đã chạy](outputs/phase4/Colab_Phase4_Evaluation.ipynb) · [Kết quả gốc](outputs/phase4/ct-sft-phase4/). Notebook 01–06 và hai template Colab giữ trạng thái lịch sử. Notebook 07 là điểm vào hiện hành.
+- [Mã phân tích](src/posthoc_analysis.py), [kiểm thử](tests/test_posthoc_analysis.py), [bảng](outputs/final_analysis_v1.1/tables/), [hình](outputs/final_analysis_v1.1/figures/) và [dấu vân tay dữ liệu](outputs/final_analysis_v1.1/artifact_manifest.json).
+
+**Phân tích CPU.** Từ thư mục gốc, dùng Python 3.11 và môi trường đã cài theo requirements.txt. Cần data/processed, data/augmented, outputs/phase4_local/cpu và các run Phase 3–4 đúng checksum. Không cần tải trọng số để chấm lại. Khi thiếu file, khôi phục từ bản bàn giao riêng. Bản Git chỉ chứa một phần dữ liệu. Lệnh verify toàn bộ checksum cần đủ bản lưu local.
+
+~~~bash
 source .venv/bin/activate
-python -m src.phase2
-python -c 'from src.phase2 import full; full()'
-python -m src.phase2_audit
-python -m pytest tests/ -v
-python -m jupyter nbconvert --execute --inplace --to notebook --ExecutePreprocessor.timeout=7200 notebooks/04_data_augmentation.ipynb
-```
+python -m src.posthoc_analysis
+python -m pytest tests -q -p no:cacheprovider
+python -m jupyter nbconvert --execute --to notebook --inplace --ExecutePreprocessor.timeout=1800 notebooks/07_final_analysis.ipynb
+~~~
 
-The module invocation is a smoke test only. The second command generates the full export after smoke success. Notebook 04 also builds if no provenance file exists. Set PHASE2_REBUILD=1 to repeat the full construction in the original environment. Existing locks reject drift including runtime metadata. Preserve the local data and review worksheet outside Git. The new integration tests require the frozen Phase 2 exports. Use a separate versioned workspace for future protocol changes.
+**Tái lập inference** cần model revision, selected adapters và môi trường GPU tương thích theo [runbook](docs/PHASE_4_RUNBOOK.md). **Tái lập training** còn cần dữ liệu đúng revision, mapping, generator, manifests, cấu hình và môi trường gốc. Xem [Phase 2](docs/PHASE_2_REPORT.md) và [lock training](outputs/phase3/ct-sft-phase3/locked.json). Tách thư mục chạy mới để không ghi đè bản lưu. Không cam kết tái tạo bit-exact từ Git.
 
-## Reproduce Phase 1
+## Nguồn
 
-Run from this directory with Python 3.11 and curl. Use a clean virtual environment. The initial download requires Internet access.
-
-```bash
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pip check
-python -m src.download
-python -m src.tokenizer
-python -m jupyter nbconvert --execute --inplace --to notebook --ExecutePreprocessor.timeout=7200 notebooks/01_data_inspection.ipynb
-python -m jupyter nbconvert --execute --inplace --to notebook --ExecutePreprocessor.timeout=7200 notebooks/02_data_preparation.ipynb
-python -m jupyter nbconvert --execute --inplace --to notebook --ExecutePreprocessor.timeout=7200 notebooks/03_pilot_experiment.ipynb
-```
-
-The first two notebooks create processed fixtures for integration tests. Notebook 03 now verifies the completed historical pilot offline. It requires the private Colab archive, the original CPU prediction files and the pinned tokenizer. They are present in the working directory and intentionally excluded from Git. A source-only checkout cannot reproduce this historical comparison without these inputs. To restore the CPU files from the Phase 1.1 snapshot use the original project transfer including outputs/predictions. Keep the GPU archive and script in outputs/logs/colab_v11 and extract only the two pilot_v11 prediction directories into outputs/predictions. Never overwrite an existing run.
-
-## Phase 1.2 · completed zero-shot pilot
-
-Read the [error analysis](docs/PHASE1_2_ERROR_ANALYSIS.md), [handoff](docs/PHASE1_2_HANDOFF.md) and [human review guide](docs/EVIDENCE_MAPPING_REVIEW_GUIDE.md). Verified 132/500 exact sets and 368 failures. Ground truth is unchanged. Independent human review matched 100/100 sampled records across 889 temporal facts, with zero mapping errors reported by the project owner. The sample meets the 98/100 acceptance target. The subsequent training results appear above.
-
-```bash
-python -m src.zero_analysis
-python -m jupyter nbconvert --execute --inplace --to notebook --ExecutePreprocessor.timeout=7200 notebooks/03_pilot_experiment.ipynb
-python -m pytest tests/ -v
-```
-
-Inspect outputs/results/zero_shot_recomputed.csv, pilot_comparison_v12.csv, zero_shot_audit.csv, zero_shot_errors.csv, zero_shot_strata.csv and phase12_verification.json. The original results remain under outputs/predictions/pilot_v11. The two error CSVs have different purposes. Original errors.csv contains overlapping tags. zero_shot_errors.csv has one exclusive class per failed sample.
-
-## Layout and evidence
-
-- data contains pinned provenance, unmodified raw tables and normalized JSONL. Raw data and weights are ignored by Git.
-- notebooks 01–03 orchestrate inspection, preparation and pilot. 04 constructs and audits Phase 2 datasets. 05 verifies training preparation. 06 presents CPU results and can read a separately restored GPU export.
-- src contains parsers, validation, prompts, selectors and metrics. configs contains the fixed pilot and training and evaluation settings. tests covers preprocessing, leakage and metrics.
-- outputs contains figures, per-sample predictions, logs and results. Start with [pilot metrics](outputs/results/pilot_metrics.csv), [coverage](outputs/results/mapping_statistics.json) and [protocol](docs/EXPERIMENT_PROTOCOL.md). Check the manifest before comparing runs.
-- docs contains the original proposal and [data dictionary](docs/DATA_DICTIONARY.md). models/adapters is reserved.
-
-Report sample-macro set EM, precision, recall, F1, invalid outputs, conditional abstention, latency and coverage. Seed 42. Mapping coverage measures automatic agreement only. See the Phase 1.2 handoff for review status. The pilot has no empty targets. Phase 2 construction has run. See the final audit for completed GPU runs.
-
-## Sources
-
-[TempReason paper](https://aclanthology.org/2023.acl-long.828/) · [L2 data, CC BY-SA 3.0](https://huggingface.co/datasets/tonytan48/TempReason) · [ValidMem v1.1, CC BY 4.0](https://huggingface.co/datasets/Zhou11Alex/ValidMem) · [MemFSM](https://github.com/zhoushuo119-creator/MemFSM) · [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B)
-
-## Optional CUDA replication
-
-The historical run is complete. Preserve pilot_v11 and use a fresh identifier. For Colab or Kaggle copy src, configs/pilot.yaml, requirements-colab.txt, data/processed/pilot_validation.jsonl and outputs/results/pilot_sample_manifest.json privately to a writable workspace. From the project root in a clean Python 3.11 CUDA environment run
-
-```bash
-python -m pip install --index-url https://download.pytorch.org/whl/cu126 torch==2.7.1+cu126
-python -m pip install -r requirements-colab.txt
-python -m pip check
-RUN_ID=replica_01 BATCH=4 SMOKE_ONLY=1 python -m src.colab
-RUN_ID=replica_01 BATCH=4 python -m src.colab
-```
-
-The proposed inference requirements exclude training, audio, vision, TensorFlow and Flax packages. Matplotlib is needed by existing imported helpers. Accelerate supports device_map. This smaller environment has not been installed on a fresh T4 here. Keep the run directory with its configuration and JSONL to resume using the identical command. Hardware, source, batch or precision changes require a new run ID. For OOM try a smaller batch in a separate run. The original Colab environment and its initial dependency failures are documented in the handoff.
+[TempReason L2](https://huggingface.co/datasets/tonytan48/TempReason) · [Towards Benchmarking and Improving the Temporal Reasoning Capability of Large Language Models](https://aclanthology.org/2023.acl-long.828/) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [ValidMem v1.1](https://huggingface.co/datasets/Zhou11Alex/ValidMem) · Validity Is Not Visibility · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Dữ liệu được ánh xạ sang ID trung tính, xáo trộn theo từng case. Xem [revision và nguồn](data/dataset_info.json) và [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B).
