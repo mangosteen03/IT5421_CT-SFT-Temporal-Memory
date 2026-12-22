@@ -1,0 +1,146 @@
+{
+  "ct": {
+    "4": {
+      "samples_s": 1.3150472251260903,
+      "peak": 3842283520,
+      "digest": "751af943fb41710d60dba33cf7b5b6aa709489ffc652c1ea91839996cc2af159",
+      "raw": [
+        "{\"selected_memory_ids\": []}",
+        "{\"selected_memory_ids\": [\"M31\"]}",
+        "{\"selected_memory_ids\": []}",
+        "{\"selected_memory_ids\": [\"M15\"]}",
+        "{\"selected_memory_ids\": [\"M12\"]}",
+        "{\"selected_memory_ids\": [\"M44\", \"M49\"]}",
+        "{\"selected_memory_ids\": [\"M29\"]}",
+        "{\"selected_memory_ids\": [\"M20\"]}",
+        "{\"selected_memory_ids\": [\"M3\"]}",
+        "{\"selected_memory_ids\": [\"M2\"]}",
+        "{\"selected_memory_ids\": [\"M4\"]}",
+        "{\"selected_memory_ids\": []}",
+        "{\"selected_memory_ids\": [\"M1\"]}",
+        "{\"selected_memory_ids\": [\"M2\"]}",
+        "{\"selected_memory_ids\": [\"M2\"]}",
+        "{\"selected_memory_ids\": [\"M5\"]}"
+      ]
+    },
+    "8": {
+      "samples_s": 1.5654923628229944,
+      "peak": 6256224256,
+      "digest": "751af943fb41710d60dba33cf7b5b6aa709489ffc652c1ea91839996cc2af159",
+      "raw": [
+        "{\"selected_memory_ids\": []}",
+        "{\"selected_memory_ids\": [\"M31\"]}",
+        "{\"selected_memory_ids\": []}",
+        "{\"selected_memory_ids\": [\"M15\"]}",
+        "{\"selected_memory_ids\": [\"M12\"]}",
+        "{\"selected_memory_ids\": [\"M44\", \"M49\"]}",
+        "{\"selected_memory_ids\": [\"M29\"]}",
+        "{\"selected_memory_ids\": [\"M20\"]}",
+        "{\"selected_memory_ids\": [\"M3\"]}",
+        "{\"selected_memory_ids\": [\"M2\"]}",
+        "{\"selected_memory_ids\": [\"M4\"]}",
+        "{\"selected_memory_ids\": []}",
+        "{\"selected_memory_ids\": [\"M1\"]}",
+        "{\"selected_memory_ids\": [\"M2\"]}",
+        "{\"selected_memory_ids\": [\"M2\"]}",
+        "{\"selected_memory_ids\": [\"M5\"]}"
+      ]
+    }
+  },
+  "standard": {
+    "4": {
+      "samples_s": 1.1878094175465579,
+      "peak": 3842152448,
+      "digest": "a46944c85c31dda1093ceb238f08a7ab0ddfd60fc24cd7e432e2a8fda93875d7",
+      "raw": [
+        "{\"selected_memory_ids\": [\"M33\"]}",
+        "{\"selected_memory_ids\": [\"M31\"]}",
+        "{\"selected_memory_ids\": [\"M33\"]}",
+        "{\"selected_memory_ids\": [\"M15\", \"M44\", \"M49\"]}",
+        "{\"selected_memory_ids\": [\"M22\", \"M24\"]}",
+        "{\"selected_memory_ids\": [\"M49\"]}",
+        "{\"selected_memory_ids\": []}",
+        "{\"selected_memory_ids\": [\"M20\"]}",
+        "{\"selected_memory_ids\": [\"M3\"]}",
+        "{\"selected_memory_ids\": [\"M2\"]}",
+        "{\"selected_memory_ids\": [\"M4\"]}",
+        "{\"selected_memory_ids\": []}",
+        "{\"selected_memory_ids\": [\"M1\"]}",
+        "{\"selected_memory_ids\": [\"M2\"]}",
+        "{\"selected_memory_ids\": [\"M2\"]}",
+        "{\"selected_memory_ids\": [\"M5\"]}"
+      ]
+    },
+    "8": {
+      "samples_s": 1.465142246754749,
+      "peak": 6256852992,
+      "digest": "a46944c85c31dda1093ceb238f08a7ab0ddfd60fc24cd7e432e2a8fda93875d7",
+      "raw": [
+        "{\"selected_memory_ids\": [\"M33\"]}",
+        "{\"selected_memory_ids\": [\"M31\"]}",
+        "{\"selected_memory_ids\": [\"M33\"]}",
+        "{\"selected_memory_ids\": [\"M15\", \"M44\", \"M49\"]}",
+        "{\"selected_memory_ids\": [\"M22\", \"M24\"]}",
+        "{\"selected_memory_ids\": [\"M49\"]}",
+        "{\"selected_memory_ids\": []}",
+        "{\"selected_memory_ids\": [\"M20\"]}",
+        "{\"selected_memory_ids\": [\"M3\"]}",
+        "{\"selected_memory_ids\": [\"M2\"]}",
+        "{\"selected_memory_ids\": [\"M4\"]}",
+        "{\"selected_memory_ids\": []}",
+        "{\"selected_memory_ids\": [\"M1\"]}",
+        "{\"selected_memory_ids\": [\"M2\"]}",
+        "{\"selected_memory_ids\": [\"M2\"]}",
+        "{\"selected_memory_ids\": [\"M5\"]}"
+      ]
+    }
+  },
+  "zero_shot": {
+    "4": {
+      "samples_s": 1.1225346252610495,
+      "peak": 3263289344,
+      "digest": "03a2f6d6d1e5ba92e2948cbee1dc67afa74a52961d5d4b29784fdf06f03200f1",
+      "raw": [
+        "```json\n{\"selected_memory_ids\": []}\n```",
+        "```json\n{\"selected_memory_ids\": []}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M2\", \"M33\"]}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M15\", \"M49\"]}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M42\", \"M46\"]}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M4\", \"M5\", \"M18\", \"M25\", \"M30\", \"M38\", \"M40\", \"M44\", \"M49\", \"M50\", \"M51\", \"M55\", \"M59\", \"M62\", \"M63\"]}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M29\"]}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M20\", \"M49\"]}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M1\", \"M2\", \"M3\"]}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M2\", \"M3\"]}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M1\", \"M3\", \"M4\"]}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M4\"]}\n```",
+        "```json\n{\"selected_memory_ids\": []}\n```",
+        "```json\n{\"selected_memory_ids\": []}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M3\"]}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M1\", \"M5\", \"M6\", \"M7\"]}\n```"
+      ]
+    },
+    "8": {
+      "samples_s": 1.2043608031600324,
+      "peak": 5167546368,
+      "digest": "bed16df648137666188afb64fcaedb82bafa3ee2555e433ea5ff3ee490a27753",
+      "raw": [
+        "```json\n{\"selected_memory_ids\": []}\n```",
+        "```json\n{\"selected_memory_ids\": []}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M2\", \"M33\"]}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M15\", \"M49\"]}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M42\", \"M46\"]}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M4\", \"M5\", \"M18\", \"M25\", \"M30\", \"M38\", \"M40\", \"M44\", \"M49\", \"M50\", \"M51\", \"M55\", \"M59\", \"M62\", \"M63\"]}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M29\"]}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M20\", \"M49\"]}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M1\", \"M2\", \"M3\"]}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M2\", \"M3\"]}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M1\", \"M3\", \"M4\"]}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M4\"]}\n```",
+        "```json\n{\"selected_memory_ids\": []}\n```",
+        "```json\n{\"selected_memory_ids\": []}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M3\", \"M5\", \"M6\"]}\n```",
+        "```json\n{\"selected_memory_ids\": [\"M1\", \"M5\", \"M6\", \"M7\"]}\n```"
+      ]
+    }
+  }
+}

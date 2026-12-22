@@ -1,0 +1,84 @@
+{
+  "Zhou11Alex/ValidMem": {
+    "source": "https://huggingface.co/datasets/Zhou11Alex/ValidMem",
+    "revision": "786d5cd9f18e65bff6172d81fcb7c9009350a400",
+    "version": "v1.1",
+    "license": "cc-by-4.0",
+    "role": "external_test",
+    "official_splits": [
+      "train"
+    ],
+    "files": {
+      "README.md": {
+        "path": "data/raw/validmem/README.md",
+        "sha256": "048011ecf27e416dbe8e39cf7e532cc5d7df0c85d1fff037e65a1164195403da",
+        "records": null,
+        "downloaded": "2026-12-21T17:48:44.394151+00:00",
+        "status": "downloaded",
+        "validation": "hash recorded"
+      },
+      "data/cases.jsonl": {
+        "path": "data/raw/validmem/cases.jsonl",
+        "sha256": "1bccc39b48a644919baef45808ae7a318e30504b383e916ccee6a2c142bb4db0",
+        "records": 466,
+        "downloaded": "2026-12-21T17:48:45.095890+00:00",
+        "status": "downloaded",
+        "validation": "hash recorded"
+      },
+      "data/memories.jsonl": {
+        "path": "data/raw/validmem/memories.jsonl",
+        "sha256": "46627076c4170070ef33aa2c036ade07fe83a827658c0e0a2e2b3602665ac521",
+        "records": 1393,
+        "downloaded": "2026-12-21T17:48:45.794737+00:00",
+        "status": "downloaded",
+        "validation": "hash recorded"
+      }
+    }
+  },
+  "tonytan48/TempReason": {
+    "source": "https://huggingface.co/datasets/tonytan48/TempReason",
+    "revision": "1646dea364ac667dd6098646da7d6638de00cc71",
+    "version": "L2",
+    "license": "cc-by-sa-3.0",
+    "role": "train/validation/test",
+    "official_splits": [
+      "train",
+      "validation",
+      "test"
+    ],
+    "files": {
+      "README.md": {
+        "path": "data/raw/tempreason/README.md",
+        "sha256": "fdfc9d374bd8b3b5fdc4b39c68d543af598631c2869a45778b9951e2dd9e520a",
+        "records": null,
+        "downloaded": "2026-12-21T17:48:46.652402+00:00",
+        "status": "downloaded",
+        "validation": "hash recorded"
+      },
+      "val_l2.json": {
+        "path": "data/raw/tempreason/val_l2.json",
+        "sha256": "8363b6d74bbe57e05f22f4eccd045c366c647a205edf31cc0fccf4d234a72282",
+        "records": 5521,
+        "downloaded": "2026-12-21T17:49:01.867194+00:00",
+        "status": "downloaded",
+        "validation": "hash recorded"
+      },
+      "train_l2.json": {
+        "path": "data/raw/tempreason/train_l2.json",
+        "sha256": "0a069791179f7b111039415e0e766f0c1ea40150fd96aea3bae0ecdb484be962",
+        "records": 16017,
+        "downloaded": "2026-12-21T17:49:22.716032+00:00",
+        "status": "downloaded",
+        "validation": "hash recorded"
+      },
+      "test_l2.json": {
+        "path": "data/raw/tempreason/test_l2.json",
+        "sha256": "9292d14519e34441c43efda9a0739a27a498665039f0e2c354c3dcde709c9021",
+        "records": 5397,
+        "downloaded": "2026-12-21T17:49:29.648443+00:00",
+        "status": "downloaded",
+        "validation": "hash recorded"
+      }
+    }
+  }
+}

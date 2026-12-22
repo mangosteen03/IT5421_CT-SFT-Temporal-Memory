@@ -1,0 +1,28 @@
+{
+  "unique_source_ids": 26935,
+  "validated_bijections": 27333,
+  "external_only": true,
+  "official_overlap": {
+    "train-validation": {
+      "ids": 0,
+      "question": 0,
+      "context": 0,
+      "entity_relation": 0,
+      "near": 0
+    },
+    "train-test": {
+      "ids": 0,
+      "question": 0,
+      "context": 0,
+      "entity_relation": 0,
+      "near": 0
+    },
+    "validation-test": {
+      "ids": 0,
+      "question": 0,
+      "context": 0,
+      "entity_relation": 0,
+      "near": 0
+    }
+  }
+}

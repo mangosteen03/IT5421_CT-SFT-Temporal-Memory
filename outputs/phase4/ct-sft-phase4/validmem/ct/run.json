@@ -1,0 +1,15 @@
+{
+  "lock": "a86ff80dfaf2c5fac54056feb75b995788761762e2214f58f81a10fd09724fd9",
+  "variant": "ct",
+  "dataset": "validmem",
+  "manifest": "60d3b764c62a45284f576330db0278b887ef546bb54b3c01669d8295ea98ee09",
+  "weights": {
+    "step": 375,
+    "selected": "e002b14bded68ed4bc5330570b32feab8f2b69012c42b2ac44b633ba8ba10bf4",
+    "run": "9cb9431da9ed436f9233ba793fb6aede68faaffeaf81516b0eb8c18cfb45086e",
+    "files": {
+      "adapter_config.json": "27da1c79a723b5faab85b7913469b27728ebea11d3da7d135132eb9c97ade5cc",
+      "adapter_model.safetensors": "4d9f77bba58b7f2a227b03beec8b12af6657a7232679c2edf2fbeffc5b081753"
+    }
+  }
+}

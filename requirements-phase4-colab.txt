@@ -1,0 +1,12 @@
+# Use runtime torch + NumPy. CUDA and BF16 are checked before loading.
+transformers==4.56.2
+peft==0.17.1
+trl==0.23.0
+accelerate>=1.4,<2
+bitsandbytes==0.51.0
+huggingface-hub>=0.34,<1
+pandas
+matplotlib
+pyyaml
+tqdm
+safetensors

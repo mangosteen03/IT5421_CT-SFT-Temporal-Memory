@@ -1,0 +1,40 @@
+{
+  "scores": {
+    "original": {
+      "EM": 0.8344527137411508,
+      "precision": 0.9047770315241724,
+      "recall": 0.9013251043746596,
+      "F1": 0.8966706716570575,
+      "invalid_json": 0.0,
+      "invalid_id": 0.0003630422944273008,
+      "invalid_output": 0.0009076057360682519,
+      "abstention_accuracy": null,
+      "false_abstention": 0.06861499364675985,
+      "latency_ms": 507.5376969685997,
+      "fallback": 0.0,
+      "coverage": 1.0,
+      "correct": 4597,
+      "samples": 5509
+    },
+    "challenge": {
+      "EM": 0.999,
+      "precision": 1.0,
+      "recall": 0.9995,
+      "F1": 0.9996666666666666,
+      "invalid_json": 0.0,
+      "invalid_id": 0.0,
+      "invalid_output": 0.0,
+      "abstention_accuracy": 1.0,
+      "false_abstention": 0.0,
+      "latency_ms": 433.67903794600346,
+      "fallback": 0.0,
+      "coverage": 1.0,
+      "correct": 999,
+      "samples": 1000
+    }
+  },
+  "step": 750,
+  "run": "6d124dec3a0821173d3545febefcb3ce14a0b95af30890ab528b381607f11c9f",
+  "peak_bytes": 3841234944,
+  "S_val": 0.9167263568705755
+}

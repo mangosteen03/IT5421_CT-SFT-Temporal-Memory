@@ -1,0 +1,40 @@
+model: Qwen/Qwen3-1.7B
+revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+seed: 42
+quantization: NF4
+double_quantization: true
+compute: float16
+thinking: false
+do_sample: false
+num_beams: 1
+max_new_tokens: 96
+context: 3072
+padding: left
+batches:
+- 4
+- 8
+pilot: 76ec2cdf5baa7fd27dd856c044c6d43d1f1bb600473c223791eec170ed4421ed
+phase3: 64fdd615084784498c2f8378abc372af05e327fd2e6d57a2538b4718f8f25bd9
+adapters:
+  ct:
+    step: 375
+    selected: e002b14bded68ed4bc5330570b32feab8f2b69012c42b2ac44b633ba8ba10bf4
+    run: 9cb9431da9ed436f9233ba793fb6aede68faaffeaf81516b0eb8c18cfb45086e
+    files:
+      adapter_config.json: 27da1c79a723b5faab85b7913469b27728ebea11d3da7d135132eb9c97ade5cc
+      adapter_model.safetensors: 4d9f77bba58b7f2a227b03beec8b12af6657a7232679c2edf2fbeffc5b081753
+  standard:
+    step: 750
+    selected: f9ec653b9a270a94f0d6abae1b534d40ef8e570a32af61d40f6dc862e03e0664
+    run: 20096e1c9b27c0cad907f748005a359d87ab3cdd989fcda7e31f97b099c8a522
+    files:
+      adapter_config.json: dc54c72ea3be07739305fa669763b513d34e0e59f91e4fe9070594e4e0d5deae
+      adapter_model.safetensors: bcd24ddb40b38ceff52ca7f7379f53e8a792d380a0be7703e2a95a1b787f7407
+datasets:
+  validmem:
+    path: configs/phase4/validmem.json
+    sha256: 60d3b764c62a45284f576330db0278b887ef546bb54b3c01669d8295ea98ee09
+  tempreason:
+    path: configs/phase4/tempreason.json
+    sha256: 189d187bc53093f30b9a29d56afc651f9176879bd33d480799bb5e27bc1898f9
+benchmark: 216ee3e2887f978e6d77541ccd1b0f3b71e3793fa56da76893dad42c28bc96db

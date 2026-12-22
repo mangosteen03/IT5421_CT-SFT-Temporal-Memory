@@ -1,0 +1,16 @@
+{
+  "EM": 0.8144853875476493,
+  "precision": 0.9028213572595493,
+  "recall": 0.9081502995098929,
+  "F1": 0.8965627674195471,
+  "invalid_json": 0.0,
+  "invalid_id": 0.0001815211472136504,
+  "invalid_output": 0.0014521691777092032,
+  "abstention_accuracy": null,
+  "false_abstention": 0.052641132691958616,
+  "latency_ms": 508.0930972281721,
+  "fallback": 0.0,
+  "coverage": 1.0,
+  "correct": 4487,
+  "samples": 5509
+}

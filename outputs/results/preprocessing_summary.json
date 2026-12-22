@@ -1,0 +1,6 @@
+{
+  "train": 15974,
+  "validation": 5509,
+  "test": 5384,
+  "external_test": 466
+}

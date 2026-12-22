@@ -1,0 +1,6 @@
+scenario,challenge_validation,common,ct,paraphrase,standard
+closed,350,1050,2100,2100,2100
+empty,150,450,900,900,900
+expiration,150,450,900,900,900
+open,150,450,900,900,900
+supersedure,200,600,1200,1200,1200

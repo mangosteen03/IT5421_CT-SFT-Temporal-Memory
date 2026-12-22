@@ -1,0 +1,43 @@
+{
+  "spec": "eea88c048242664339f939b64026bdf80e8d57d99a92dab638e9a5554386f8fa",
+  "run": "bf7fa1ab46a25a567b88388a4b3b08f63d01e5b8c5cb436047ef664be39ef423",
+  "result": {
+    "scores": {
+      "original": {
+        "EM": 0.8,
+        "precision": 0.8,
+        "recall": 0.8,
+        "F1": 0.8,
+        "invalid_json": 0.0,
+        "invalid_id": 0.0,
+        "invalid_output": 0.0,
+        "abstention_accuracy": null,
+        "false_abstention": 0.0,
+        "latency_ms": 862.5665532000312,
+        "fallback": 0.0,
+        "coverage": 1.0,
+        "correct": 4,
+        "samples": 5
+      },
+      "challenge": {
+        "EM": 0.6,
+        "precision": 0.6,
+        "recall": 0.6,
+        "F1": 0.6,
+        "invalid_json": 0.0,
+        "invalid_id": 0.0,
+        "invalid_output": 0.0,
+        "abstention_accuracy": null,
+        "false_abstention": 0.0,
+        "latency_ms": 523.1680758000039,
+        "fallback": 0.0,
+        "coverage": 1.0,
+        "correct": 3,
+        "samples": 5
+      }
+    },
+    "step": 2,
+    "run": "bf7fa1ab46a25a567b88388a4b3b08f63d01e5b8c5cb436047ef664be39ef423",
+    "peak_bytes": 1673734144
+  }
+}

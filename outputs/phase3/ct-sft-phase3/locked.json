@@ -1,0 +1,76 @@
+{
+  "config": {
+    "model_name": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "seed": 42,
+    "quantization": {
+      "load_in_4bit": true,
+      "quant_type": "nf4",
+      "double_quantization": true,
+      "dtype": "native_bf16_else_fp16"
+    },
+    "lora": {
+      "r": 16,
+      "alpha": 32,
+      "dropout": 0.05,
+      "target_modules": "all-linear"
+    },
+    "training": {
+      "learning_rate": 0.0002,
+      "num_train_epochs": 2,
+      "per_device_train_batch_size": 2,
+      "gradient_accumulation_steps": 8,
+      "max_seq_length": 1024,
+      "gradient_checkpointing": true,
+      "optimizer": "paged_adamw_8bit",
+      "scheduler": "cosine",
+      "warmup_ratio": 0.05,
+      "completion_only_loss": true,
+      "save_steps": 75
+    },
+    "validation": {
+      "batch_size": 4,
+      "max_new_tokens": 96,
+      "do_sample": false,
+      "num_beams": 1,
+      "thinking": false,
+      "schedule": "epoch",
+      "original": 0.5,
+      "challenge": 0.5,
+      "tie": "earliest"
+    }
+  },
+  "environment": {
+    "device": {
+      "cuda": true,
+      "name": "Tesla T4",
+      "capability": [
+        7,
+        5
+      ],
+      "native_bf16": false,
+      "cuda_version": "13.0",
+      "total_bytes": 15637086208
+    },
+    "versions": {
+      "torch": "2.14.1+cu130",
+      "transformers": "4.56.2",
+      "peft": "0.17.1",
+      "trl": "0.23.0",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.51.0",
+      "tokenizers": "0.22.2",
+      "huggingface-hub": "0.36.2"
+    }
+  },
+  "provenance": "7f5ad256110a8e048344e59065bee030e526751b3c231df4a60e33b9d127efa0",
+  "code": {
+    "training": "b72dcd080c4dac40443b538acfb6d7cb35d619fea18b1e1116e61fc9aca652cd",
+    "metrics": "c162a6721b2f6bbd5732a245f5abd0bff140d9a66c9ed48bb72aa13ff8a8722f",
+    "prompts": "e17eb183c99965efdd206791a2afdf3dae0324ca09a89f2638483a7191860d87",
+    "validation": "b0896861ec2ecdcd2fa430aa91d514caa5b271d2c7b807aae1982376f04da1f5",
+    "gpu": "4bb38f63600e11768dfe773f23de91774250c771a2ba4b3daa18552d93b4944f",
+    "phase2_audit": "5a8a9a06d8aa2bfdf6e753b111d23cc6831638b51fde42062420a4906c6c3ccf"
+  },
+  "pilot": "76ec2cdf5baa7fd27dd856c044c6d43d1f1bb600473c223791eec170ed4421ed"
+}

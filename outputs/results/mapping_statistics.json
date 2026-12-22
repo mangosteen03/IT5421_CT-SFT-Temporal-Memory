@@ -1,0 +1,236 @@
+{
+  "train": {
+    "total": 16017,
+    "excluded": 43,
+    "coverage": 0.9973153524380346,
+    "status": {
+      "success": 15974,
+      "parse_error": 13,
+      "ambiguous": 22,
+      "no_matching_evidence": 8
+    },
+    "types": {
+      "P39": {
+        "counts": {
+          "success": 3119,
+          "ambiguous": 10,
+          "no_matching_evidence": 4
+        },
+        "coverage": 0.995531439514842
+      },
+      "P6": {
+        "counts": {
+          "success": 1627
+        },
+        "coverage": 1.0
+      },
+      "P54": {
+        "counts": {
+          "success": 4064,
+          "parse_error": 11,
+          "no_matching_evidence": 4,
+          "ambiguous": 8
+        },
+        "coverage": 0.9943724002936138
+      },
+      "P488": {
+        "counts": {
+          "success": 1904
+        },
+        "coverage": 1.0
+      },
+      "P69": {
+        "counts": {
+          "success": 750
+        },
+        "coverage": 1.0
+      },
+      "P108": {
+        "counts": {
+          "success": 2362,
+          "ambiguous": 4,
+          "parse_error": 2
+        },
+        "coverage": 0.9974662162162162
+      },
+      "P102": {
+        "counts": {
+          "success": 500
+        },
+        "coverage": 1.0
+      },
+      "P286": {
+        "counts": {
+          "success": 1153
+        },
+        "coverage": 1.0
+      },
+      "P35": {
+        "counts": {
+          "success": 250
+        },
+        "coverage": 1.0
+      },
+      "P127": {
+        "counts": {
+          "success": 245
+        },
+        "coverage": 1.0
+      }
+    }
+  },
+  "validation": {
+    "total": 5521,
+    "excluded": 12,
+    "coverage": 0.9978264807100163,
+    "status": {
+      "success": 5509,
+      "parse_error": 4,
+      "ambiguous": 8
+    },
+    "types": {
+      "P127": {
+        "counts": {
+          "success": 106
+        },
+        "coverage": 1.0
+      },
+      "P488": {
+        "counts": {
+          "success": 608,
+          "ambiguous": 1
+        },
+        "coverage": 0.9983579638752053
+      },
+      "P54": {
+        "counts": {
+          "success": 1571,
+          "parse_error": 4,
+          "ambiguous": 4
+        },
+        "coverage": 0.9949335022165928
+      },
+      "P108": {
+        "counts": {
+          "success": 787,
+          "ambiguous": 1
+        },
+        "coverage": 0.998730964467005
+      },
+      "P39": {
+        "counts": {
+          "success": 1069,
+          "ambiguous": 2
+        },
+        "coverage": 0.9981325863678805
+      },
+      "P6": {
+        "counts": {
+          "success": 616
+        },
+        "coverage": 1.0
+      },
+      "P286": {
+        "counts": {
+          "success": 375
+        },
+        "coverage": 1.0
+      },
+      "P69": {
+        "counts": {
+          "success": 183
+        },
+        "coverage": 1.0
+      },
+      "P102": {
+        "counts": {
+          "success": 149
+        },
+        "coverage": 1.0
+      },
+      "P35": {
+        "counts": {
+          "success": 45
+        },
+        "coverage": 1.0
+      }
+    }
+  },
+  "test": {
+    "total": 5397,
+    "excluded": 13,
+    "coverage": 0.9975912544005929,
+    "status": {
+      "success": 5384,
+      "ambiguous": 6,
+      "parse_error": 2,
+      "no_matching_evidence": 5
+    },
+    "types": {
+      "P108": {
+        "counts": {
+          "success": 893
+        },
+        "coverage": 1.0
+      },
+      "P54": {
+        "counts": {
+          "success": 1335,
+          "no_matching_evidence": 1
+        },
+        "coverage": 0.999251497005988
+      },
+      "P286": {
+        "counts": {
+          "success": 377
+        },
+        "coverage": 1.0
+      },
+      "P39": {
+        "counts": {
+          "success": 1136,
+          "ambiguous": 6
+        },
+        "coverage": 0.9947460595446584
+      },
+      "P69": {
+        "counts": {
+          "success": 245
+        },
+        "coverage": 1.0
+      },
+      "P488": {
+        "counts": {
+          "success": 521
+        },
+        "coverage": 1.0
+      },
+      "P102": {
+        "counts": {
+          "success": 150,
+          "no_matching_evidence": 4
+        },
+        "coverage": 0.974025974025974
+      },
+      "P127": {
+        "counts": {
+          "success": 51
+        },
+        "coverage": 1.0
+      },
+      "P6": {
+        "counts": {
+          "success": 616
+        },
+        "coverage": 1.0
+      },
+      "P35": {
+        "counts": {
+          "success": 60,
+          "parse_error": 2
+        },
+        "coverage": 0.967741935483871
+      }
+    }
+  }
+}

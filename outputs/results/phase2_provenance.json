@@ -1,0 +1,105 @@
+{
+  "config": {
+    "version": "phase2_v1",
+    "seed": 42,
+    "model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "train": {
+      "closed": 1050,
+      "open": 450,
+      "supersedure": 600,
+      "expiration": 450,
+      "empty": 450
+    },
+    "validation": {
+      "closed": 175,
+      "open": 75,
+      "supersedure": 100,
+      "expiration": 75,
+      "empty": 75
+    },
+    "smoke": {
+      "closed": 21,
+      "open": 9,
+      "supersedure": 12,
+      "expiration": 9,
+      "empty": 9
+    },
+    "formats": [
+      "calendar",
+      "day"
+    ],
+    "methods": [
+      "TQP",
+      "CCP"
+    ],
+    "exclusive": [
+      "P488",
+      "P6",
+      "P35",
+      "P286"
+    ],
+    "checkpoint": {
+      "original": 0.5,
+      "challenge": 0.5,
+      "tie": "earliest"
+    },
+    "training_window_provisional": 2048,
+    "source_sha256": {
+      "train": "255c4505b1ba6e5baa89bea0094042d43afaa3bf1ac1f28227c1ff9384c5f7d0",
+      "validation": "ed06b18695ec8274495bace883c41745c3cc81e40a2d8aad7270d66dbf06f899"
+    },
+    "pilot_manifest": "b8a292db0910e774c335171456e829947babb1368ac00a51058c815273ff6eb7"
+  },
+  "config_hash": "cc8354ccc2211a5248c9fe76f7e6edf158a14fd99e9b03c3a8eda0667c99e350",
+  "inputs": {
+    "train": "255c4505b1ba6e5baa89bea0094042d43afaa3bf1ac1f28227c1ff9384c5f7d0",
+    "validation": "ed06b18695ec8274495bace883c41745c3cc81e40a2d8aad7270d66dbf06f899"
+  },
+  "files": {
+    "common": {
+      "path": "data/augmented/common.jsonl",
+      "rows": 3000,
+      "sha256": "61f78bc000302ad10b76681aa0fe41146ad66f61322500a7a2384d8a5914ea39"
+    },
+    "standard": {
+      "path": "data/augmented/standard.jsonl",
+      "rows": 6000,
+      "sha256": "1c0d26a831eaa7b76d0e1a914b66695fad2591bc504bb5aacb83c8eca2078e6f"
+    },
+    "paraphrase": {
+      "path": "data/augmented/paraphrase.jsonl",
+      "rows": 6000,
+      "sha256": "8187712e0c3d6c7afb254028e75279667d57336823a2f6aca960578d52445b9b"
+    },
+    "ct": {
+      "path": "data/augmented/ct.jsonl",
+      "rows": 6000,
+      "sha256": "3bcd466f35fe1ac84b2f77f211ad6ebfbb75a2e02769229ce4fae87abc8aac4f"
+    },
+    "challenge_validation": {
+      "path": "data/augmented/challenge_validation.jsonl",
+      "rows": 1000,
+      "sha256": "c6871e93b48fd643649217f2e16cce9c7e354807fdc2f4223fceebcef803668f"
+    },
+    "phase2_original_validation_manifest": {
+      "path": "outputs/results/phase2_original_validation_manifest.json",
+      "rows": 5509,
+      "sha256": "4d486248f69539100f1f9061aa7585b414bdd21d358b1940790739efba01ede0"
+    },
+    "phase2_challenge_validation_manifest": {
+      "path": "outputs/results/phase2_challenge_validation_manifest.json",
+      "rows": 1000,
+      "sha256": "517f3b78d2b9006969b4e7cb2fbcc9dd762b5b0ee80c3f25cc0fbb01ef6ba257"
+    }
+  },
+  "python": "3.11.5 (v3.11.5:cce6ba91b3, Aug 24 2023, 10:50:31) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "transformers": "4.56.2",
+  "code": {
+    "augmentation": "bf7fd48b45d38ce3e3319dc13116af7e5b4a07a864f927e14b364cf00937f305",
+    "phase2": "ab1c50ee692d7c23692df26e2b893ccefb515ee3e7799a7a6202d5ca917136ce",
+    "validation": "b0896861ec2ecdcd2fa430aa91d514caa5b271d2c7b807aae1982376f04da1f5",
+    "preprocessing": "a04eaacbd487ff15e713fc2dc54f4b302ace39db175ff79e09008b89cef63fb2",
+    "prompts": "e17eb183c99965efdd206791a2afdf3dae0324ca09a89f2638483a7191860d87"
+  }
+}

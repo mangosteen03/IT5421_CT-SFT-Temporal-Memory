@@ -1,0 +1,19 @@
+{
+  "scope": "subset",
+  "n": 500,
+  "total": 5384,
+  "full_coverage": 0.09286775631500743,
+  "correct": 0,
+  "EM": 0.0,
+  "precision": 0.0,
+  "recall": 0.0,
+  "F1": 0.0,
+  "invalid_json": 0.998,
+  "invalid_id": 0.0,
+  "invalid_output": 0.998,
+  "abstention_accuracy": null,
+  "false_abstention": 0.0,
+  "latency_ms": 663.4349382360034,
+  "fallback": 0.0,
+  "coverage": 1.0
+}

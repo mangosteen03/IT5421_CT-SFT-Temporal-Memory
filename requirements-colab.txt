@@ -1,0 +1,11 @@
+# Use a clean CUDA runtime. Install torch 2.7.1+cu126 first (README).
+torch==2.7.1+cu126
+transformers==4.56.2
+huggingface-hub==0.34.4
+numpy==1.26.4
+pandas==2.2.3
+pyyaml==6.0.2
+tqdm==4.67.1
+matplotlib==3.10.3
+# Required by device_map. Its exact Colab version was not recorded.
+accelerate>=1.4.0,<2

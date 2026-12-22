@@ -1,0 +1,15 @@
+seed: 42
+model_name: Qwen/Qwen3-1.7B
+revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+max_new_tokens: 96
+k: 3
+tau: 0.5
+batch_size: 4
+context: 3072
+hashes:
+  pilot_sample_manifest.json: b8a292db0910e774c335171456e829947babb1368ac00a51058c815273ff6eb7
+  pilot_validation.jsonl: 5bf23d7cb7348086e092347cfffcebdfe5725786bd17a8b8d2e918b9ab5901cd
+tokenizer_hashes:
+  tokenizer.json: aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4
+  tokenizer_config.json: d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101
+  config.json: 1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197

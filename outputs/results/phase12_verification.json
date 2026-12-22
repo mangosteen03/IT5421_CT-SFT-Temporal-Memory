@@ -1,0 +1,26 @@
+{
+  "inputs": {
+    "CT-SFT_ZeroShot_Pilot_20261221_192314.zip": "65f5bbe9eef41716db74d11fab7a6f8762a16f231ec6597705ccfc704423399f",
+    "gpu_colab_verified.py": "4bb38f63600e11768dfe773f23de91774250c771a2ba4b3daa18552d93b4944f",
+    "CT_SFT_Phase1_1_ZeroShot_Pilot.ipynb": "92f036106361ab439d4b847df39f58e68ea545254822207e8858b45a5b46787b"
+  },
+  "run_hash": "ee6acb3a2c76757f071caecf5e68f47f9a30f710fa120ea7c2036628b17948e8",
+  "verified": 500,
+  "errors": 368,
+  "outcomes": {
+    "False abstention": 163,
+    "Exact": 132,
+    "Extra only": 101,
+    "Disjoint": 53,
+    "Missing only": 39,
+    "Partial swap": 10,
+    "Invalid output": 2
+  },
+  "tags": {
+    "multi_missing": 66,
+    "wrong_latest": 5,
+    "past_extra": 136,
+    "future_extra": 50,
+    "at_cap": 2
+  }
+}

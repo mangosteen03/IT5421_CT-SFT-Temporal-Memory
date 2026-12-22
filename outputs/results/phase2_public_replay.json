@@ -1,0 +1,50 @@
+{
+  "public_replay": {
+    "standard": {
+      "rows": 6000,
+      "semantic_distractors": 6000
+    },
+    "paraphrase": {
+      "rows": 6000,
+      "semantic_distractors": 6000
+    },
+    "ct": {
+      "rows": 6000,
+      "semantic_distractors": 6000
+    },
+    "challenge_validation": {
+      "rows": 1000,
+      "semantic_distractors": 1000
+    }
+  },
+  "hard_negative_ratios": {
+    "standard": {
+      "hard": 16840,
+      "negatives": 22840,
+      "ratio": 0.7373029772329247
+    },
+    "paraphrase": {
+      "hard": 16840,
+      "negatives": 22840,
+      "ratio": 0.7373029772329247
+    },
+    "ct": {
+      "hard": 16840,
+      "negatives": 22840,
+      "ratio": 0.7373029772329247
+    },
+    "challenge_validation": {
+      "hard": 2540,
+      "negatives": 3540,
+      "ratio": 0.7175141242937854
+    }
+  },
+  "distinct_source_parents": {
+    "standard": 5223,
+    "paraphrase": 5223,
+    "ct": 5223,
+    "challenge_validation": 873
+  },
+  "source_group_overlap": 0,
+  "pilot_overlap": 0
+}

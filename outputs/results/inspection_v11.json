@@ -1,0 +1,47 @@
+{
+  "sizes": {
+    "train": 16017,
+    "validation": 5521,
+    "test": 5397
+  },
+  "overlap": {
+    "train / validation": {
+      "id": 0,
+      "question": 0,
+      "fact_context": 0,
+      "group": 0,
+      "masked": 0
+    },
+    "train / test": {
+      "id": 0,
+      "question": 0,
+      "fact_context": 0,
+      "group": 0,
+      "masked": 0
+    },
+    "validation / test": {
+      "id": 0,
+      "question": 0,
+      "fact_context": 0,
+      "group": 0,
+      "masked": 0
+    }
+  },
+  "issues": [
+    {
+      "split": "train",
+      "duplicate_ids": 0,
+      "duplicate_records": 0
+    },
+    {
+      "split": "validation",
+      "duplicate_ids": 0,
+      "duplicate_records": 0
+    },
+    {
+      "split": "test",
+      "duplicate_ids": 0,
+      "duplicate_records": 0
+    }
+  ]
+}

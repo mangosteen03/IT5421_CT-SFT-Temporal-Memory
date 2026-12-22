@@ -1,0 +1,2 @@
+EM,precision,recall,F1,invalid_json,invalid_id,invalid_output,abstention_accuracy,false_abstention,latency_ms,fallback,coverage,peak_bytes,inference_seconds,run_hash
+0.264,0.43533669467787117,0.5163,0.4411209235209235,0.004,0.0,0.004,,0.326,424.08883430599593,0.0,1.0,5385457152,212.0444171529979,ee6acb3a2c76757f071caecf5e68f47f9a30f710fa120ea7c2036628b17948e8

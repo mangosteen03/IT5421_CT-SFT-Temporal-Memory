@@ -1,0 +1,30 @@
+same public tempreason_validation ('L2_Q683307_P54_0', ['M4', 'M5']) L2_Q683307_P54_1 ['M4', 'M5']
+same public tempreason_train ('L2_Q967_P6_0', ['M1', 'M2', 'M3']) L2_Q967_P6_1 ['M1', 'M2', 'M3']
+same public validmem_external_test ('TC-A-0167', ['M3']) TC-A-0168 ['M3']
+VM canonical with days 465
+exact relative months standard 1
+exact relative months ct 2
+parent primary 500
+standard 375 foreign selected 0 changed prediction 500
+original 4487 0.8144853875476493
+standard 750 foreign selected 0 changed prediction 500
+original 4597 0.8344527137411508
+ct 375 foreign selected 0 changed prediction 500
+original 4673 0.8482483209293883
+ct 750 foreign selected 0 changed prediction 500
+original 4616 0.8379016155382102
+Using this timeline, which team did Robert Dalrymple play for in Dec, 1917? [{'id': 'M4', 'text': 'Robert Dalrymple plays for Rangers F.C. from Aug, 1909 through Jan, 1923.', 'time_metadata': {}}, {'id': 'M6', 'text': 'Robert Dalrymple plays for Portsmouth F.C. from May, 1916 onward.', 'time_metadata': {}}]
+test 5397
+train 16017
+test overlap 0
+test overlap 0
+test overlap 0
+test overlap 0
+val 5521
+test overlap 0
+test overlap 0
+test overlap 0
+test overlap 0
+upload 187f4e6cd0f92b213e84dfdcd116d72d6a131ff95f5e1c745c19219ccb3f60f5
+verified matching packaged sources
+public serialization ok

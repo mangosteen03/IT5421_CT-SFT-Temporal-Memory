@@ -1,0 +1,21 @@
+{
+  "adapters": {
+    "ct": 375,
+    "standard": 750
+  },
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "config": "51cbd0957762737188b900e1d4d1613f76ded34e14278bee37f8fdf26f0ef955",
+  "validmem": {
+    "count": 466,
+    "maximum": 313,
+    "sha256": "2808972f38ef949ec73dfdf158fc915af44031d09ab789a30df4e5e39c010cd5",
+    "manifest": "60d3b764c62a45284f576330db0278b887ef546bb54b3c01669d8295ea98ee09"
+  },
+  "tempreason": {
+    "count": 5384,
+    "maximum": 2496,
+    "sha256": "fefe49d6cf8d4e7aa30c0227afa6290b9bb14bce75f15189252e4ba61c17ff86",
+    "manifest": "189d187bc53093f30b9a29d56afc651f9176879bd33d480799bb5e27bc1898f9"
+  },
+  "benchmark": 16
+}

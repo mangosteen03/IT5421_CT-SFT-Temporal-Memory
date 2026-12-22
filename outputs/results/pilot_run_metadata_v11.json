@@ -1,0 +1,35 @@
+{
+  "config": {
+    "seed": 42,
+    "model_name": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "max_new_tokens": 96,
+    "k": 3,
+    "tau": 0.5,
+    "batch_size": 4,
+    "context": 3072,
+    "hashes": {
+      "pilot_sample_manifest.json": "b8a292db0910e774c335171456e829947babb1368ac00a51058c815273ff6eb7",
+      "pilot_validation.jsonl": "5bf23d7cb7348086e092347cfffcebdfe5725786bd17a8b8d2e918b9ab5901cd"
+    },
+    "tokenizer_hashes": {
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197"
+    }
+  },
+  "platform": "macOS-14.0-arm64-arm-64bit",
+  "python": "3.11.5 (v3.11.5:cce6ba91b3, Aug 24 2023, 10:50:31) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "torch": "2.7.1",
+  "transformers": "4.56.2",
+  "cuda": false,
+  "zero_shot": "NOT RUN — GPU REQUIRED",
+  "cpu": "Apple M1, batch 1, Python float, no warmup, selection only",
+  "hashes": {
+    "outputs/results/extended_pilot_metrics.csv": "a48c3c7031519bd06b1575af5e5ae571866bc1d8941e50c3c83ac0614aa5497f",
+    "outputs/predictions/pilot_temporal_only.jsonl": "2147d150c10ce9a98ff4482efbd31e0dbc3eaaaf14aafb80fe088b4939fd2e53",
+    "src/verification.py": "427d89bf89970344fe4a1ff81aa5eb0b904ec517816fceec7932486a379cdbbd",
+    "src/baselines.py": "03989363de3670fc757c3467cfcca0db6f9ef50717ef2c8866d78c10d997961d",
+    "src/gpu.py": "26524235eed0c8cf5ffe27c6194455376a8070a625419482325a96c433926fb4"
+  }
+}

@@ -1,0 +1,16 @@
+version: phase2_v1
+seed: 42
+model: Qwen/Qwen3-1.7B
+revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+train: {closed: 1050, open: 450, supersedure: 600, expiration: 450, empty: 450}
+validation: {closed: 175, open: 75, supersedure: 100, expiration: 75, empty: 75}
+smoke: {closed: 21, open: 9, supersedure: 12, expiration: 9, empty: 9}
+formats: [calendar, day]
+methods: [TQP, CCP]
+exclusive: [P488, P6, P35, P286]
+checkpoint: {original: 0.5, challenge: 0.5, tie: earliest}
+training_window_provisional: 2048
+source_sha256:
+  train: 255c4505b1ba6e5baa89bea0094042d43afaa3bf1ac1f28227c1ff9384c5f7d0
+  validation: ed06b18695ec8274495bace883c41745c3cc81e40a2d8aad7270d66dbf06f899
+pilot_manifest: b8a292db0910e774c335171456e829947babb1368ac00a51058c815273ff6eb7

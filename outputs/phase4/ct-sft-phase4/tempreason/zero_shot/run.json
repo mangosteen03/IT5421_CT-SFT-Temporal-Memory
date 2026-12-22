@@ -1,0 +1,7 @@
+{
+  "lock": "a86ff80dfaf2c5fac54056feb75b995788761762e2214f58f81a10fd09724fd9",
+  "variant": "zero_shot",
+  "dataset": "tempreason",
+  "manifest": "189d187bc53093f30b9a29d56afc651f9176879bd33d480799bb5e27bc1898f9",
+  "weights": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+}

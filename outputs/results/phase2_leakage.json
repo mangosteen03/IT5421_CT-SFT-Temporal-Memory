@@ -1,0 +1,14 @@
+{
+  "groups": {
+    "train": 2435,
+    "challenge": 476
+  },
+  "excluded_pilot_groups": 375,
+  "train_validation_parent_intersection": 0,
+  "train_validation_group_intersection": 0,
+  "challenge_pilot_group_intersection": 0,
+  "failed_checks": 0,
+  "checked_records": 13000,
+  "changed_pairs": 3500,
+  "scope": "Reconstructed public times, structured semantic keys, source ID/line, group disjointness including donors, visible keys, neutral IDs, exact duplicate input ignoring order within variant. No semantic paraphrase or unseen-test audit."
+}

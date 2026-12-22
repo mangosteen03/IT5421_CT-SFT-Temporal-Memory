@@ -1,0 +1,51 @@
+{
+  "status": {
+    "train": {
+      "success": 15974,
+      "parse_error": 13,
+      "ambiguous": 22,
+      "no_matching_evidence": 8
+    },
+    "validation": {
+      "success": 5509,
+      "parse_error": 4,
+      "ambiguous": 8
+    },
+    "test": {
+      "success": 5384,
+      "ambiguous": 6,
+      "parse_error": 2,
+      "no_matching_evidence": 5
+    }
+  },
+  "groups_disjoint": true,
+  "validated_external": 466,
+  "verified": [
+    "full pool",
+    "forward/reverse",
+    "visible keys",
+    "source IDs",
+    "gold mutation",
+    "gold subset"
+  ],
+  "failures_train_validation": {
+    "reversed interval": 17,
+    "extra or repeated active values": 30,
+    "missing active answer": 8
+  },
+  "random_audit": {
+    "population": 21483,
+    "seed": 42,
+    "splits": {
+      "train": 77,
+      "validation": 23
+    }
+  },
+  "processed": {
+    "pilot_validation.jsonl": "5bf23d7cb7348086e092347cfffcebdfe5725786bd17a8b8d2e918b9ab5901cd",
+    "tempreason_validation.jsonl": "ed06b18695ec8274495bace883c41745c3cc81e40a2d8aad7270d66dbf06f899",
+    "validmem_external_test.jsonl": "2808972f38ef949ec73dfdf158fc915af44031d09ab789a30df4e5e39c010cd5",
+    "tempreason_train.jsonl": "255c4505b1ba6e5baa89bea0094042d43afaa3bf1ac1f28227c1ff9384c5f7d0",
+    "tempreason_test.jsonl": "fefe49d6cf8d4e7aa30c0227afa6290b9bb14bce75f15189252e4ba61c17ff86"
+  }
+}

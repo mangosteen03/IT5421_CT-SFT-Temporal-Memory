@@ -1,0 +1,20 @@
+{
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "gpu": "Tesla T4",
+  "gpu_capability": [
+    7,
+    5
+  ],
+  "packages": {
+    "numpy": "2.4.6",
+    "transformers": "4.56.2",
+    "bitsandbytes": "0.51.0",
+    "peft": "0.17.1",
+    "trl": "0.23.0",
+    "datasets": "5.0.1",
+    "accelerate": "1.16.0",
+    "huggingface-hub": "0.36.2"
+  }
+}

@@ -1,0 +1,32 @@
+{"utc": "2026-12-22T15:25:14Z", "action": "verify", "command": ["/content/ct-phase4-187f4e6cd0/src/evaluation.py", "verify", "--phase3", "/content/drive/MyDrive/ct-sft-phase3", "--out", "/content/drive/MyDrive/ct-sft-phase4"]}
+{"utc": "2026-12-22T15:26:14Z", "action": "technical", "command": ["/content/ct-phase4-187f4e6cd0/src/evaluation.py", "technical", "--phase3", "/content/drive/MyDrive/ct-sft-phase3", "--out", "/content/drive/MyDrive/ct-sft-phase4"]}
+{"utc": "2026-12-22T15:27:28Z", "action": "benchmark", "command": ["/content/ct-phase4-187f4e6cd0/src/evaluation.py", "benchmark", "--phase3", "/content/drive/MyDrive/ct-sft-phase3", "--out", "/content/drive/MyDrive/ct-sft-phase4"]}
+{"utc": "2026-12-22T15:29:13Z", "action": "locked", "batch": 4}
+{"utc": "2026-12-22T15:30:27Z", "action": "run", "command": ["/content/ct-phase4-187f4e6cd0/src/evaluation.py", "run", "--dataset", "validmem", "--limit", "466", "--model", "all", "--phase3", "/content/drive/MyDrive/ct-sft-phase3", "--out", "/content/drive/MyDrive/ct-sft-phase4"]}
+{"utc": "2026-12-22T15:30:30Z", "action": "start", "dataset": "validmem", "variant": "ct", "n": 466}
+{"utc": "2026-12-22T15:33:59Z", "action": "complete", "dataset": "validmem", "variant": "ct", "n": 466, "scope": "full", "peak_bytes": 1697373184}
+{"utc": "2026-12-22T15:33:59Z", "action": "start", "dataset": "validmem", "variant": "standard", "n": 466}
+{"utc": "2026-12-22T15:37:30Z", "action": "complete", "dataset": "validmem", "variant": "standard", "n": 466, "scope": "full", "peak_bytes": 1696914432}
+{"utc": "2026-12-22T15:37:30Z", "action": "start", "dataset": "validmem", "variant": "zero_shot", "n": 466}
+{"utc": "2026-12-22T15:40:35Z", "action": "complete", "dataset": "validmem", "variant": "zero_shot", "n": 466, "scope": "full", "peak_bytes": 1582128128}
+{"utc": "2026-12-22T15:42:12Z", "action": "run", "command": ["/content/ct-phase4-187f4e6cd0/src/evaluation.py", "run", "--dataset", "tempreason", "--limit", "1000", "--model", "all", "--phase3", "/content/drive/MyDrive/ct-sft-phase3", "--out", "/content/drive/MyDrive/ct-sft-phase4"]}
+{"utc": "2026-12-22T15:42:16Z", "action": "start", "dataset": "tempreason", "variant": "ct", "n": 1000}
+{"utc": "2026-12-22T15:52:33Z", "action": "complete", "dataset": "tempreason", "variant": "ct", "n": 1000, "scope": "subset", "peak_bytes": 3586579456}
+{"utc": "2026-12-22T15:52:34Z", "action": "start", "dataset": "tempreason", "variant": "standard", "n": 1000}
+{"utc": "2026-12-22T16:03:06Z", "action": "complete", "dataset": "tempreason", "variant": "standard", "n": 1000, "scope": "subset", "peak_bytes": 3587103744}
+{"utc": "2026-12-22T16:03:06Z", "action": "start", "dataset": "tempreason", "variant": "zero_shot", "n": 1000}
+{"utc": "2026-12-22T16:14:18Z", "action": "complete", "dataset": "tempreason", "variant": "zero_shot", "n": 1000, "scope": "subset", "peak_bytes": 3069631488}
+{"utc": "2026-12-22T16:20:06Z", "action": "audit", "command": ["/content/ct-phase4-187f4e6cd0/src/evaluation.py", "audit", "--dataset", "validmem", "--limit", "466", "--phase3", "/content/drive/MyDrive/ct-sft-phase3", "--out", "/content/drive/MyDrive/ct-sft-phase4"]}
+{"utc": "2026-12-22T16:20:09Z", "action": "verify", "dataset": "validmem", "variant": "ct", "n": 466}
+{"utc": "2026-12-22T16:20:10Z", "action": "complete", "dataset": "validmem", "variant": "ct", "n": 466, "scope": "full", "peak_bytes": null}
+{"utc": "2026-12-22T16:20:10Z", "action": "verify", "dataset": "validmem", "variant": "standard", "n": 466}
+{"utc": "2026-12-22T16:20:10Z", "action": "complete", "dataset": "validmem", "variant": "standard", "n": 466, "scope": "full", "peak_bytes": null}
+{"utc": "2026-12-22T16:20:11Z", "action": "verify", "dataset": "validmem", "variant": "zero_shot", "n": 466}
+{"utc": "2026-12-22T16:20:11Z", "action": "complete", "dataset": "validmem", "variant": "zero_shot", "n": 466, "scope": "full", "peak_bytes": null}
+{"utc": "2026-12-22T16:20:18Z", "action": "audit", "command": ["/content/ct-phase4-187f4e6cd0/src/evaluation.py", "audit", "--dataset", "tempreason", "--limit", "1000", "--phase3", "/content/drive/MyDrive/ct-sft-phase3", "--out", "/content/drive/MyDrive/ct-sft-phase4"]}
+{"utc": "2026-12-22T16:20:22Z", "action": "verify", "dataset": "tempreason", "variant": "ct", "n": 1000}
+{"utc": "2026-12-22T16:20:23Z", "action": "complete", "dataset": "tempreason", "variant": "ct", "n": 1000, "scope": "subset", "peak_bytes": null}
+{"utc": "2026-12-22T16:20:23Z", "action": "verify", "dataset": "tempreason", "variant": "standard", "n": 1000}
+{"utc": "2026-12-22T16:20:24Z", "action": "complete", "dataset": "tempreason", "variant": "standard", "n": 1000, "scope": "subset", "peak_bytes": null}
+{"utc": "2026-12-22T16:20:24Z", "action": "verify", "dataset": "tempreason", "variant": "zero_shot", "n": 1000}
+{"utc": "2026-12-22T16:20:25Z", "action": "complete", "dataset": "tempreason", "variant": "zero_shot", "n": 1000, "scope": "subset", "peak_bytes": null}
